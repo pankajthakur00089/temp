@@ -1,0 +1,155 @@
+<!-- yes.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Yay! 💖</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pacifico&display=swap');
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Pacifico', cursive;
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fbc2eb, #a6c1ee);
+            animation: gradientBG 10s ease infinite;
+            color: #fff;
+        }
+
+        @keyframes gradientBG {
+            0% { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+            50% { background: linear-gradient(135deg, #a1c4fd, #c2e9fb); }
+            100% { background: linear-gradient(135deg, #fbc2eb, #a6c1ee); }
+        }
+
+        .container {
+            text-align: center;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 60px;
+            border-radius: 30px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+            backdrop-filter: blur(15px);
+            position: relative;
+        }
+
+        h1 {
+            font-size: 4em;
+            margin-bottom: 20px;
+            text-shadow: 0 0 20px #ff6f91, 0 0 40px #ff6f91;
+        }
+
+        p {
+            font-size: 1.8em;
+            min-height: 50px;
+            text-shadow: 0 0 10px #fff;
+        }
+
+        /* Floating hearts */
+        .heart {
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff6f91;
+            transform: rotate(45deg);
+            animation: float 5s linear infinite;
+        }
+
+        .heart::before, .heart::after {
+            content: "";
+            position: absolute;
+            width: 15px;
+            height: 15px;
+            background-color: #ff6f91;
+            border-radius: 50%;
+        }
+
+        .heart::before { top: -7.5px; left: 0; }
+        .heart::after { top: 0; left: -7.5px; }
+
+        @keyframes float {
+            0% { transform: translateY(0) rotate(45deg); opacity: 1; }
+            100% { transform: translateY(-700px) rotate(45deg); opacity: 0; }
+        }
+
+        /* Confetti */
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #fff;
+            opacity: 0.8;
+            top: 0;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(100vh) rotate(360deg); opacity: 0; }
+        }
+
+        /* Glowing text */
+        .glow {
+            color: #ff6f91;
+            text-shadow: 0 0 5px #ff6f91, 0 0 10px #ff6f91, 0 0 20px #ff3f7f;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 class="glow">Yay! 💖</h1>
+        <p id="message"></p>
+    </div>
+
+    <!-- Optional background music -->
+    <!-- <audio autoplay loop>
+        <source src="romantic-music.mp3" type="audio/mpeg">
+    </audio> -->
+
+    <script>
+        const message = document.getElementById('message');
+        const text = "I'm so happy! Let's make amazing memories together! 🌸💌";
+
+        // Typing effect
+        let index = 0;
+        function typeMessage() {
+            if(index < text.length) {
+                message.innerHTML += text.charAt(index);
+                index++;
+                setTimeout(typeMessage, 100);
+            }
+        }
+        typeMessage();
+
+        // Floating hearts
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.width = heart.style.height = (10 + Math.random()*20) + 'px';
+            heart.style.animationDuration = (3 + Math.random() * 4) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 5000);
+        }
+        setInterval(createHeart, 200);
+
+        // Confetti
+        function createConfetti() {
+            const confetti = document.createElement('div');
+            confetti.classList.add('confetti');
+            confetti.style.left = Math.random() * window.innerWidth + 'px';
+            confetti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 80%)`;
+            confetti.style.width = confetti.style.height = (5 + Math.random()*8) + 'px';
+            confetti.style.animationDuration = (2 + Math.random()*3) + 's';
+            document.body.appendChild(confetti);
+            setTimeout(() => { confetti.remove(); }, 3000);
+        }
+        setInterval(createConfetti, 150);
+    </script>
+</body>
+</html>
